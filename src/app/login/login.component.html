@@ -1,0 +1,32 @@
+<div class="login-page">
+  <mat-card class="login-card">
+    <div class="brand-block">
+      <div class="brand-icon">
+        <mat-icon>agriculture</mat-icon>
+      </div>
+      <div>
+        <h1>{{ appName }}</h1>
+        <p>Farm management access</p>
+      </div>
+    </div>
+
+    <form class="login-form" (ngSubmit)="login()">
+      <mat-form-field appearance="outline">
+        <mat-label>User ID</mat-label>
+        <input matInput [(ngModel)]="userId" name="userId" autocomplete="username" (input)="clearError()" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" [(ngModel)]="password" name="password" autocomplete="current-password" (input)="clearError()" />
+      </mat-form-field>
+
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
+      <button mat-flat-button color="primary" type="submit">Login</button>
+      <button mat-button type="button" class="forgot-password" (click)="forgotPassword()">Forgot password?</button>
+    </form>
+  </mat-card>
+</div>

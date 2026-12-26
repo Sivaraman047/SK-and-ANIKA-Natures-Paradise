@@ -1,0 +1,2 @@
+export interface UserCreateInput { username: string; password: string; display_name: string; email?: string; mobile_number?: string; status: string; }
+export interface RoleCreateInput { role_code: string; role_name: string; description?: string; status: string; }

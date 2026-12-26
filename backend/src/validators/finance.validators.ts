@@ -1,0 +1,4 @@
+import { z } from 'zod';
+
+export const expenseSchema = z.object({ expense_date: z.string().date(), farm_id: z.number().int().positive(), batch_id: z.number().int().positive().optional(), category: z.string().trim().min(1).max(50), description: z.string().trim().max(500).optional(), amount: z.number().min(0), payment_mode: z.enum(['CASH', 'UPI', 'BANK', 'CREDIT']).default('CASH'), vendor: z.string().trim().max(150).optional(), remarks: z.string().trim().max(1000).optional() });
+export const incomeSchema = z.object({ income_date: z.string().date(), farm_id: z.number().int().positive(), batch_id: z.number().int().positive().optional(), category: z.string().trim().min(1).max(50), description: z.string().trim().max(500).optional(), amount: z.number().min(0), customer_id: z.number().int().positive().optional(), payment_mode: z.enum(['CASH', 'UPI', 'BANK', 'CREDIT']).default('CASH'), remarks: z.string().trim().max(1000).optional() });

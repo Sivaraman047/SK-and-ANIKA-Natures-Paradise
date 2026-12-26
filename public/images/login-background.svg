@@ -1,0 +1,37 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" fill="#F7F4E9"/>
+  <rect y="780" width="1600" height="420" fill="#DDECCF"/>
+  <rect x="0" y="730" width="1600" height="80" fill="#B9D49B"/>
+  <path d="M190 720H430V1030H190V720Z" fill="#8F6B3E"/>
+  <path d="M180 720H440L480 660H140L180 720Z" fill="#6E4C2A"/>
+  <rect x="220" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="320" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="250" y="690" width="120" height="35" rx="12" fill="#E3C67D"/>
+  <circle cx="280" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="340" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="280" cy="620" r="28" fill="#4D3B2A"/>
+  <circle cx="340" cy="620" r="28" fill="#4D3B2A"/>
+  <path d="M560 710H860V1030H560V710Z" fill="#8F6B3E"/>
+  <path d="M550 710H870L910 650H530L550 710Z" fill="#6E4C2A"/>
+  <rect x="620" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="720" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="640" y="690" width="120" height="35" rx="12" fill="#E3C67D"/>
+  <circle cx="670" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="730" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="670" cy="620" r="28" fill="#4D3B2A"/>
+  <circle cx="730" cy="620" r="28" fill="#4D3B2A"/>
+  <path d="M1030 735C1030 672 1080 620 1143 620H1185C1248 620 1298 672 1298 735V1030H1030V735Z" fill="#6B4A2A"/>
+  <path d="M1060 700H1268V1030H1060V700Z" fill="#8F6B3E"/>
+  <rect x="1100" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="1200" y="760" width="60" height="120" rx="8" fill="#F2E2B4"/>
+  <rect x="1110" y="690" width="120" height="35" rx="12" fill="#E3C67D"/>
+  <circle cx="1138" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="1198" cy="620" r="48" fill="#F8F1D8"/>
+  <circle cx="1138" cy="620" r="28" fill="#4D3B2A"/>
+  <circle cx="1198" cy="620" r="28" fill="#4D3B2A"/>
+  <path d="M120 330C220 220 350 180 450 220C550 260 620 340 700 360C825 395 920 330 1030 300C1130 272 1260 270 1390 330" stroke="#7DAA56" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="500" cy="220" r="34" fill="#E7C868"/>
+  <circle cx="930" cy="250" r="24" fill="#E7C868"/>
+  <circle cx="1200" cy="270" r="20" fill="#E7C868"/>
+  <circle cx="1370" cy="330" r="26" fill="#E7C868"/>
+</svg>

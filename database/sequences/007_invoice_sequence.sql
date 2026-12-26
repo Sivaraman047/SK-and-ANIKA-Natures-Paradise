@@ -1,0 +1,2 @@
+-- NKFMS invoice sequence.
+CREATE SEQUENCE nkf_invoice_seq START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;

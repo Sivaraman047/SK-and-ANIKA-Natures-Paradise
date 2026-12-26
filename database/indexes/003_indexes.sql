@@ -1,0 +1,23 @@
+-- NKFMS supporting indexes. Run after 002_foreign_keys.sql.
+CREATE INDEX ix_batch_farm_status ON batch_master(farm_id, status);
+CREATE INDEX ix_batch_shed_status ON batch_master(shed_id, status);
+CREATE INDEX ix_chicken_batch_status ON chicken_master(batch_id, status);
+CREATE INDEX ix_movement_batch_date ON chicken_movement(batch_id, movement_date);
+CREATE INDEX ix_activity_batch_date ON daily_activity(batch_id, activity_date);
+CREATE INDEX ix_feed_stock_feed_date ON feed_stock(feed_id, transaction_date);
+CREATE INDEX ix_consumption_batch_date ON feed_consumption(batch_id, consumption_date);
+CREATE INDEX ix_schedule_due_status ON vaccination_schedule(scheduled_date, status);
+CREATE INDEX ix_vaccination_batch_date ON vaccination_transaction(batch_id, transaction_date);
+CREATE INDEX ix_treatment_batch_date ON treatment_transaction(batch_id, treatment_date);
+CREATE INDEX ix_mortality_batch_date ON mortality_transaction(batch_id, mortality_date);
+CREATE INDEX ix_weight_batch_date ON weight_transaction(batch_id, weight_date);
+CREATE INDEX ix_egg_batch_date ON egg_production(batch_id, production_date);
+CREATE INDEX ix_sales_date_status ON sales_master(sale_date, payment_status);
+CREATE INDEX ix_customer_mobile_status ON customer_master(mobile_number, status);
+CREATE INDEX ix_egg_sales_date_status ON egg_sales_master(sale_date, payment_status);
+CREATE INDEX ix_sales_detail_batch ON sales_detail(batch_id);
+CREATE INDEX ix_expense_farm_date ON expense_master(farm_id, expense_date);
+CREATE INDEX ix_expense_batch_date ON expense_master(batch_id, expense_date);
+CREATE INDEX ix_income_farm_date ON income_master(farm_id, income_date);
+CREATE INDEX ix_audit_module_record ON audit_log(module, record_id);
+CREATE INDEX ix_audit_user_date ON audit_log(user_id, audit_date);

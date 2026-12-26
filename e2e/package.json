@@ -1,0 +1,12 @@
+{
+  "name": "sk-poultry-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "1.44.0",
+    "http-server": "^14.1.1"
+  },
+  "scripts": {
+    "test": "playwright test"
+  }
+}

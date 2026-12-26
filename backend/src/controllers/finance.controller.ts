@@ -1,0 +1,10 @@
+import type { RequestHandler } from 'express';
+import { FinanceRepository } from '../repositories/finance.repository.js';
+import { expenseSchema, incomeSchema } from '../validators/finance.validators.js';
+const repository = new FinanceRepository(); const meta = (r: { requestId: string }) => ({ requestId: r.requestId, timestamp: new Date().toISOString() });
+export const expenses: RequestHandler = async (req, res, next) => { try { res.json({ success: true, message: 'Expenses retrieved', data: await repository.listExpenses(), meta: meta(req) }); } catch (e) { next(e); } };
+export const income: RequestHandler = async (req, res, next) => { try { res.json({ success: true, message: 'Income retrieved', data: await repository.listIncome(), meta: meta(req) }); } catch (e) { next(e); } };
+export const createExpense: RequestHandler = async (req, res, next) => { try { const id = await repository.createExpense(expenseSchema.parse(req.body), req.user?.userId); res.status(201).json({ success: true, message: 'Expense recorded successfully', data: { expenseId: id }, meta: meta(req) }); } catch (e) { next(e); } };
+export const createIncome: RequestHandler = async (req, res, next) => { try { const id = await repository.createIncome(incomeSchema.parse(req.body), req.user?.userId); res.status(201).json({ success: true, message: 'Income recorded successfully', data: { incomeId: id }, meta: meta(req) }); } catch (e) { next(e); } };
+export const dashboard: RequestHandler = async (req, res, next) => { try { res.json({ success: true, message: 'Dashboard retrieved', data: await repository.dashboard(), meta: meta(req) }); } catch (e) { next(e); } };
+export const profitability: RequestHandler = async (req, res, next) => { try { res.json({ success: true, message: 'Profitability retrieved', data: await repository.profitability(), meta: meta(req) }); } catch (e) { next(e); } };

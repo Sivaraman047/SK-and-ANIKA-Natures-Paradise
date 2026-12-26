@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install root deps
+        run: npm ci
+      - name: Install backend deps
+        run: cd backend && npm ci
+      - name: Run backend tests
+        run: cd backend && npm test -- --run
+      - name: Build frontend
+        run: npx ng build --configuration development
+      - name: Run E2E (Playwright)
+        run: |
+          cd e2e
+          npm ci
+          # serve the built frontend and run Playwright tests
+          npx http-server ../dist/sk-poultry -p 8080 &
+          npx playwright install --with-deps
+          npx playwright test
+      - name: Lint (optional)
+        run: echo "No lint configured"

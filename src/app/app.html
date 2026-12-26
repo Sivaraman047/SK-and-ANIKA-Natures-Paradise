@@ -1,0 +1,65 @@
+@if (showShell()) {
+  <div class="app-shell" [class.sidebar-collapsed]="!sidebarOpen()">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark"><mat-icon>agriculture</mat-icon></div>
+        <div><strong>SKFMS</strong><span>Smart Farm</span></div>
+      </div>
+      <div class="farm-switcher">
+        <div class="farm-avatar">DN</div>
+        <div><strong>Demo Farm</strong><span>Farm ID · 001</span></div>
+        <mat-icon>unfold_more</mat-icon>
+      </div>
+      <nav>
+        @for (item of navItems; track item.label) {
+          @if (item.route) {
+            <a class="nav-link" [routerLink]="item.route" routerLinkActive="selected" [routerLinkActiveOptions]="{ exact: true }">
+              <mat-icon>{{ item.icon }}</mat-icon>
+              <span>{{ item.label }}</span>
+            </a>
+          } @else {
+            <div class="nav-group">
+              <div class="nav-section">
+                <mat-icon>{{ item.icon }}</mat-icon>
+                <span>{{ item.label }}</span>
+                <mat-icon class="expand">expand_more</mat-icon>
+              </div>
+              @for (child of item.children; track child.route) {
+                <a class="child-link" [routerLink]="child.route" routerLinkActive="selected-child">{{ child.label }}</a>
+              }
+            </div>
+          }
+        }
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" routerLink="/administration" routerLinkActive="selected"><mat-icon>settings</mat-icon><span>Administration</span></a>
+        <div class="user-card">
+          <div class="user-avatar">{{ getInitials() }}</div>
+          <div><strong>{{ currentUser()?.displayName || 'User' }}</strong><span>{{ currentUser()?.role || 'User' }}</span></div>
+          <mat-icon>more_vert</mat-icon>
+        </div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button mat-icon-button class="menu-button" (click)="toggleSidebar()" aria-label="Toggle navigation"><mat-icon>menu</mat-icon></button>
+        <div class="breadcrumbs">
+          <span>Overview</span>
+          <mat-icon>chevron_right</mat-icon>
+          <strong>SKFMS</strong>
+        </div>
+        <div class="top-actions">
+          <button class="language">தமிழ் <mat-icon>expand_more</mat-icon></button>
+          <button mat-icon-button aria-label="Notifications" class="notification"><mat-icon>notifications_none</mat-icon><i></i></button>
+          <button mat-icon-button aria-label="Logout" class="logout-button" (click)="logout()"><mat-icon>logout</mat-icon></button>
+          <div class="top-avatar">{{ getInitials() }}</div>
+        </div>
+      </header>
+      <div class="content">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+} @else {
+  <router-outlet />
+}

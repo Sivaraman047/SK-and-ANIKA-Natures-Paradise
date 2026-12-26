@@ -1,0 +1,12 @@
+import type { RequestHandler } from 'express';
+import { CommerceRepository } from '../repositories/commerce.repository.js';
+import { eggSaleSchema, eggSchema, saleSchema } from '../validators/commerce.validators.js';
+
+const repository = new CommerceRepository(); const meta = (r: { requestId: string }) => ({ requestId: r.requestId, timestamp: new Date().toISOString() });
+export const listEggs: RequestHandler = async (request, response, next) => { try { response.json({ success: true, message: 'Egg production retrieved', data: await repository.eggs(), meta: meta(request) }); } catch (error) { next(error); } };
+export const listSales: RequestHandler = async (request, response, next) => { try { response.json({ success: true, message: 'Chicken sales retrieved', data: await repository.sales(), meta: meta(request) }); } catch (error) { next(error); } };
+export const listEggSales: RequestHandler = async (request, response, next) => { try { response.json({ success: true, message: 'Egg sales retrieved', data: await repository.eggSales(), meta: meta(request) }); } catch (error) { next(error); } };
+export const listSalesHistory: RequestHandler = async (request, response, next) => { try { response.json({ success: true, message: 'Sales history retrieved', data: await repository.salesHistory(typeof request.query.mobile_number === 'string' ? request.query.mobile_number.trim() : undefined), meta: meta(request) }); } catch (error) { next(error); } };
+export const createEgg: RequestHandler = async (request, response, next) => { try { const id = await repository.createEgg(eggSchema.parse(request.body), request.user?.userId); response.status(201).json({ success: true, message: 'Egg production recorded successfully', data: { eggProductionId: id }, meta: meta(request) }); } catch (error) { next(error); } };
+export const createSale: RequestHandler = async (request, response, next) => { try { const data = await repository.createSale(saleSchema.parse(request.body), request.user?.userId); response.status(201).json({ success: true, message: 'Chicken sale recorded successfully', data, meta: meta(request) }); } catch (error) { next(error); } };
+export const createEggSale: RequestHandler = async (request, response, next) => { try { const data = await repository.createEggSale(eggSaleSchema.parse(request.body), request.user?.userId); response.status(201).json({ success: true, message: 'Egg sale completed successfully', data, meta: meta(request) }); } catch (error) { next(error); } };
